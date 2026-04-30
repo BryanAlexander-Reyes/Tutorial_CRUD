@@ -1,0 +1,43 @@
+package controllers
+
+import (
+	"Tutorial_CRUD/models"
+	"Tutorial_CRUD/config"
+	"encoding/json"
+	"net/http"
+
+	"github.com/gorilla/mux" 
+)
+
+func respondJSON(w http.ResponseWriter, status int, payload interface{}){
+	w.Header().Set("Content-type","application/json")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(payload)
+}
+
+func GetALLTutorial(w http.ResponseWriter, r *http.Request) {
+	query := "SELECT id_tutoriales, nombre_tutorial,link_tutorial, fecha_publicacion, descripcion, activo FROM tutoriales WHERE 1=1"
+
+	rows, err := config.DB.Query(query)
+	if err != nil {
+		respondJSON(w, 500,map[string]string{"Error":"Error"})
+		return
+	}
+
+	defer rows.Close()
+
+	var Tutorial []models.Tutoriales
+
+	for rows.Next() {
+		var t models.Tutoriales
+
+		rows.Scan(&t.ID_tutoriales, &t.Nombre_tutorial,&t.Link_tutorial, &t.Fecha_publicacion, &t.Descripcion,&t.Activo)
+		Tutorial = append(Tutorial, t)
+
+	}
+
+	respondJSON(w, 200, Tutorial)
+	
+}
+
+
