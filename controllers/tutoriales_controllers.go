@@ -40,4 +40,23 @@ func GetALLTutorial(w http.ResponseWriter, r *http.Request) {
 	
 }
 
+func GetTutorialesByID(w http.ResponseWriter, r *http.Request) {
+	params := mux.Vars(r)
+	id := params["id"]
+
+	var t models.Tutoriales
+
+	err := config.DB.QueryRow(
+		"SELECT id_tutoriales, nombre_tutorial,link_tutorial, fecha_publicacion, descripcion, activo FROM tutoriales WHERE id_tutoriales = $1",
+		id,
+	).Scan(&t.ID_tutoriales, &t.Nombre_tutorial,&t.Link_tutorial, &t.Fecha_publicacion, &t.Descripcion,&t.Activo)
+
+	if err != nil{
+		respondJSON(w, 500,map[string]string{"Error":"Error"})
+		return
+	}
+	respondJSON(w, 200, t)
+}
+
+
 
