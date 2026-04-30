@@ -1,1 +1,11 @@
-# Tutorial_CRUD
+# Usuarios_CRUD
+
+se crea api CRUD para el esquema de PUBLIC de tutoriales del proyecto yoplay, se desarrolla en lenguaje de go
+
+## Tecnologías implementadas
+
+- Golang
+
+## Poyecto
+
+- YoPLAY 
