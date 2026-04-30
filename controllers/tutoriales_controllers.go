@@ -96,3 +96,15 @@ func UpdateTutoriales(w http.ResponseWriter, r *http.Request) {
 }
 
 
+func DeletTutoriales(w http.ResponseWriter, r *http.Request) {
+	params := mux.Vars(r)
+	id := params["id"]
+	
+	_, err := config.DB.Exec("DELETE FROM tutoriales WHERE id = $1", id)
+
+	if err != nil {
+		respondJSON(w, 500,map[string]string{"Error":"Error"})
+		return
+	}
+	respondJSON(w, 200, map[string]string{"Message": "Dato eliminado"})
+}
