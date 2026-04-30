@@ -59,4 +59,21 @@ func GetTutorialesByID(w http.ResponseWriter, r *http.Request) {
 }
 
 
+func CreateTutorial(w http.ResponseWriter, r *http.Request) {
+	var c models.Tutoriales
+
+	json.NewDecoder(r.Body).Decode(&c)
+
+	err := config.DB.QueryRow(
+		"INSERT INTO usuario (nombre_tutorial,link_tutorial, fecha_publicacion, descripcion, activo) VALUES ($1, $2, $3, $4, $5) RETURNING id_tutoriales",
+		c.Nombre_tutorial, c.Link_tutorial, c.Fecha_publicacion, c.Descripcion, c.Activo,
+	).Scan(&c.ID_tutoriales)
+
+	if err != nil {
+		respondJSON(w, 500,map[string]string{"Error":"Error"})
+		return
+	}
+	respondJSON(w, 201, map[string]string{"Message": "Dato Creado"})
+}
+
 
