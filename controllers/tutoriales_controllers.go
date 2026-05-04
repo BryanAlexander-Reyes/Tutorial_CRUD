@@ -65,8 +65,8 @@ func CreateTutorial(w http.ResponseWriter, r *http.Request) {
 	json.NewDecoder(r.Body).Decode(&c)
 
 	err := config.DB.QueryRow(
-		"INSERT INTO tutoriales (nombre_tutorial,link_tutorial, fecha_publicacion, descripcion, activo) VALUES ($1, $2, $3, $4, $5) RETURNING id_tutoriales",
-		c.Nombre_tutorial, c.Link_tutorial, c.Fecha_publicacion, c.Descripcion, c.Activo,
+		"INSERT INTO tutoriales (nombre_tutorial,link_tutorial, fecha_publicacion, descripcion) VALUES ($1, $2, $3, $4) RETURNING id_tutoriales",
+		c.Nombre_tutorial, c.Link_tutorial, c.Fecha_publicacion, c.Descripcion,
 	).Scan(&c.ID_tutoriales)
 
 	if err != nil {
