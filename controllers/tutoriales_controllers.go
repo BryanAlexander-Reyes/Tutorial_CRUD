@@ -85,7 +85,7 @@ func UpdateTutoriales(w http.ResponseWriter, r *http.Request) {
 	json.NewDecoder(r.Body).Decode(&t)
 
 	_, err := config.DB.Exec(
-		"UPDATE tutoriales SET nombre_tutorial = $1, link_tutorial= $2, fecha_publicacion = $3, descripcion = $4 ,activo = $5 WHERE id = $6",
+		"UPDATE tutoriales SET nombre_tutorial = $1, link_tutorial= $2, fecha_publicacion = $3, descripcion = $4 ,activo = $5 WHERE id_tutoriales = $6",
 		t.Nombre_tutorial, t.Link_tutorial, t.Fecha_publicacion, t.Descripcion, t.Activo, id,
 	)
 	if err != nil {
@@ -100,7 +100,7 @@ func DeletTutoriales(w http.ResponseWriter, r *http.Request) {
 	params := mux.Vars(r)
 	id := params["id"]
 	
-	_, err := config.DB.Exec("DELETE FROM tutoriales WHERE id = $1", id)
+	_, err := config.DB.Exec("DELETE FROM tutoriales WHERE id_tutoriales = $1", id)
 
 	if err != nil {
 		respondJSON(w, 500,map[string]string{"Error":"Error"})
